@@ -421,7 +421,7 @@ def show_evaluation():
     st.dataframe(results.rename(columns={"Logistic":"Logistic (%)","Thứ tự nguồn":"Thứ tự nguồn (%)",
                                         "Ngẫu nhiên kỳ vọng": "Ngẫu nhiên kỳ vọng (%)",
                                         "Heap":"Heap (ms)","Sorting":"Sorting (ms)"}).round({"Logistic (%)": 2, "Thứ tự nguồn (%)": 2, "Ngẫu nhiên kỳ vọng (%)": 2,
-                                                  "Heap (ms)": 3, "Sorting (ms)": 3}), hide_index=True)
+                                                  "Heap (ms)": 3, "Sorting (ms)": 3}), hide_index=True, row_height=42)
     st.write("Precision@K là tỷ lệ hồ sơ thực sự đăng ký trong K hồ sơ được chọn. Thứ tự nguồn lấy K hồ sơ đầu sau khi sắp tập kiểm thử theo chỉ mục gốc. Mức kỳ vọng khi chọn ngẫu nhiên bằng tỷ lệ đăng ký của cả tập kiểm thử.")
     st.caption("Hai thuật toán được đối chiếu để bảo đảm cùng kết quả. Thời gian phụ thuộc máy chủ. Dữ liệu nhập trong phiên chỉ phục vụ mô phỏng chiến dịch.")
     st.markdown("[Bank Marketing · UCI](https://doi.org/10.24432/C5K306) · Moro, Rita & Cortez (2014) · CC BY 4.0")
@@ -469,7 +469,7 @@ def footer():
           <a href="https://doi.org/10.24432/C5K306" target="_blank" rel="noopener">Bank Marketing · UCI · CC BY 4.0 ↗</a></div>""")
 
 
-st.set_page_config(page_title="Prioris · Tiền gửi kỳ hạn", page_icon=":material/finance:",
+st.set_page_config(page_title="Prioris · Tiền gửi kỳ hạn", page_icon=str(ASSETS / "prioris.png"),
                    layout="wide", initial_sidebar_state="collapsed")
 pages = [
     st.Page(show_dashboard, url_path="dashboard", title="Tổng quan"),
